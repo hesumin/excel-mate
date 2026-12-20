@@ -11,15 +11,11 @@ from logging.handlers import RotatingFileHandler
 from PySide6.QtGui import QColor, QIcon, QPalette
 from PySide6.QtWidgets import QApplication, QMessageBox
 
+from app import APP_NAME
+from app.paths import resource_path
 from app.services.excel_reader import is_supported
-from app.ui.main_window import APP_NAME, MainWindow
+from app.ui.main_window import MainWindow
 from app.ui.style import STYLE_SHEET
-
-
-def resource_path(relative: str) -> str:
-    """兼容源码运行和打包成 exe 两种方式。"""
-    base = getattr(sys, "_MEIPASS", None) or os.path.dirname(os.path.abspath(__file__))
-    return os.path.join(base, relative)
 
 
 def log_file_path() -> str:

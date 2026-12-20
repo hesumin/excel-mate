@@ -8,7 +8,7 @@ from typing import Callable
 
 from PySide6.QtCore import QThread, Signal
 
-from app.services.excel_reader import ExcelReadError, LoadCancelled
+from app.services.errors import LoadCancelled, UserFacingError
 
 log = logging.getLogger(__name__)
 
@@ -31,7 +31,7 @@ class LoadWorker(QThread):
             result = self._func(*self._args, cancel=self._cancelled.is_set)
         except LoadCancelled:
             return
-        except ExcelReadError as exc:
+        except UserFacingError as exc:
             self.failed.emit(self._request_id, str(exc))
             return
         except Exception:
